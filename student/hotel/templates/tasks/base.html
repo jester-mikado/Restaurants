@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'tasks/site.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 80 80" aria-hidden="true">
+                        <circle cx="40" cy="40" r="36"></circle>
+                        <path d="M23 48c13-2 19-18 34-17-8 8-13 18-26 22l-8-5z"></path>
+                        <path d="M28 26l23 11-7 9-16-20z"></path>
+                    </svg>
+                </span>
+                <span>
+                    <strong>Skyline Restaurant</strong>
+                    <small>Luxury Stay & Dining</small>
+                </span>
+            </a>
+            <nav class="site-nav">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'home' %}#food-menu-section">Food</a>
+                <a href="{% url 'bill' %}">Bill</a>
+            </nav>
+        </header>
+        {% if messages %}
+            <div class="flash-stack">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

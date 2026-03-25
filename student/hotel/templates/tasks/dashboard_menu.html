@@ -1,0 +1,86 @@
+{% extends "tasks/dashboard_base.html" %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <div class="dashboard-card-head top-space">
+        <div class="section-copy narrow">
+            <p class="eyebrow">Edit Menu</p>
+            <h1>Control Menu Visibility</h1>
+            <p>Hide dishes based on availability or add a brand new dish with validation.</p>
+        </div>
+        <button type="button" class="primary-btn small-btn" data-toggle-form aria-expanded="{% if form.errors %}true{% else %}false{% endif %}">Add Menu</button>
+    </div>
+
+    <div class="dashboard-card add-menu-card hidden-panel {% if form.errors %}is-open{% endif %}" data-form-panel>
+        <h2>Add New Menu Item</h2>
+        <form method="post" class="dashboard-form">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field-group">
+                    <label for="{{ form.name.id_for_label }}">Name</label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.image_url.id_for_label }}">Image</label>
+                    {{ form.image_url }}
+                    {% for error in form.image_url.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.price.id_for_label }}">Price</label>
+                    {{ form.price }}
+                    {% for error in form.price.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.category.id_for_label }}">Category</label>
+                    {{ form.category }}
+                    {% for error in form.category.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="{{ form.description.id_for_label }}">Command / Quote</label>
+                {{ form.description }}
+                {% for error in form.description.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% for error in form.non_field_errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+            <button type="submit" class="primary-btn small-btn">Update</button>
+        </form>
+    </div>
+
+    <div class="dashboard-list">
+        {% for item in menu_items %}
+            <article class="dashboard-card menu-edit-card">
+                <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                <div class="menu-edit-copy">
+                    <div>
+                        <h2>{{ item.name }}</h2>
+                        <p class="hero-text">{{ item.get_category_display }} • Rs. {{ item.price }}</p>
+                        <p class="hero-text">{{ item.description }}</p>
+                    </div>
+                    <div class="menu-edit-actions">
+                        <a href="{% url 'dashboard-menu-edit' item.id %}" class="primary-btn small-btn">Edit</a>
+                        <form method="post" action="{% url 'dashboard-menu-toggle' item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="secondary-btn small-btn">
+                                {% if item.is_available %}Hide{% else %}Show{% endif %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

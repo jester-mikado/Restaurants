@@ -1,0 +1,47 @@
+{% extends "tasks/dashboard_base.html" %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <div class="section-copy narrow">
+        <p class="eyebrow">Orders</p>
+        <h1>Latest Orders</h1>
+        <p>The newest completed-order requests appear here for staff review.</p>
+    </div>
+    <div class="dashboard-list">
+        {% for order in orders %}
+            <article class="dashboard-card order-card">
+                <div class="dashboard-card-head">
+                    <div>
+                        <h2>Order #{{ order.id }}</h2>
+                        <p class="hero-text">{{ order.created_at|date:"d M Y, h:i A" }}</p>
+                    </div>
+                    <span class="status-pill {% if order.is_completed %}done{% else %}pending{% endif %}">
+                        {% if order.is_completed %}Completed{% else %}Pending{% endif %}
+                    </span>
+                </div>
+                <div class="order-items-list">
+                    {% for item in order.items.all %}
+                        <div class="mini-order-row">
+                            <span>{{ item.menu_item.name }}</span>
+                            <strong>Rs. {{ item.price_at_order }}</strong>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="order-card-footer">
+                    <strong>Bill Total: Rs. {{ order.total }}</strong>
+                    {% if not order.is_completed %}
+                        <form method="post" action="{% url 'dashboard-order-complete' order.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="primary-btn small-btn">Completed Ok</button>
+                        </form>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <div class="dashboard-card">
+                <p class="hero-text">No orders have been completed from the user side yet.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "tasks/dashboard_base.html" %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <div class="dashboard-card">
+        <div class="dashboard-card-head top-space">
+            <div class="section-copy narrow">
+                <p class="eyebrow">Edit Menu</p>
+                <h1>Edit {{ menu_item.name }}</h1>
+                <p>Update the existing dish information below or delete it permanently.</p>
+            </div>
+            <a href="{% url 'dashboard-menu' %}" class="secondary-btn small-btn">Back</a>
+        </div>
+
+        <form method="post" class="dashboard-form">
+            {% csrf_token %}
+            <div class="form-grid">
+                <div class="field-group">
+                    <label for="{{ form.name.id_for_label }}">Name</label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.image_url.id_for_label }}">Image</label>
+                    {{ form.image_url }}
+                    {% for error in form.image_url.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.price.id_for_label }}">Price</label>
+                    {{ form.price }}
+                    {% for error in form.price.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="field-group">
+                    <label for="{{ form.category.id_for_label }}">Category</label>
+                    {{ form.category }}
+                    {% for error in form.category.errors %}
+                        <small class="field-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="field-group">
+                <label for="{{ form.description.id_for_label }}">Command / Quote</label>
+                {{ form.description }}
+                {% for error in form.description.errors %}
+                    <small class="field-error">{{ error }}</small>
+                {% endfor %}
+            </div>
+            {% for error in form.non_field_errors %}
+                <small class="field-error">{{ error }}</small>
+            {% endfor %}
+            <div class="menu-edit-page-actions">
+                <button type="submit" class="primary-btn small-btn">Update</button>
+            </div>
+        </form>
+
+        <form method="post" action="{% url 'dashboard-menu-delete' menu_item.id %}" class="delete-form">
+            {% csrf_token %}
+            <button type="submit" class="danger-btn small-btn">Delete</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

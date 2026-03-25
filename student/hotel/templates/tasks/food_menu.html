@@ -1,0 +1,114 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+
+{% block body_class %}menu-body{% endblock %}
+
+{% block content %}
+<section class="menu-hero">
+    <div class="section-copy narrow">
+        <p class="eyebrow">Special Menu</p>
+        <h1>Chef-crafted plates in a Rosoi-inspired dining atmosphere.</h1>
+        <p>
+            Pick your favorites from starters, mains, and desserts. Each selected dish can be removed,
+            and your bill appears only after completing the order.
+        </p>
+    </div>
+    <div class="menu-hero-badge">
+        <span>Live Kitchen</span>
+        <strong>9 Signature Dishes</strong>
+    </div>
+</section>
+
+<form method="post" action="{% url 'complete-order' %}" id="order-form">
+    {% csrf_token %}
+    <section class="menu-columns">
+        <div class="menu-column">
+            <div class="column-header">
+                <p class="eyebrow">Starters</p>
+                <h2>Opening Bites</h2>
+            </div>
+            {% for item in starters %}
+                <article class="dish-card" data-item-card data-item-id="{{ item.id }}">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                    <div class="dish-copy">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="dish-footer">
+                            <strong>Rs. {{ item.price }}</strong>
+                            <div class="dish-actions">
+                                <button type="button" class="add-btn" data-add-button>Add</button>
+                                <button type="button" class="remove-btn" data-remove-button aria-label="Remove {{ item.name }}">X</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="menu-column">
+            <div class="column-header">
+                <p class="eyebrow">Desserts</p>
+                <h2>Sweet Finale</h2>
+            </div>
+            {% for item in desserts %}
+                <article class="dish-card" data-item-card data-item-id="{{ item.id }}">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                    <div class="dish-copy">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="dish-footer">
+                            <strong>Rs. {{ item.price }}</strong>
+                            <div class="dish-actions">
+                                <button type="button" class="add-btn" data-add-button>Add</button>
+                                <button type="button" class="remove-btn" data-remove-button aria-label="Remove {{ item.name }}">X</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+
+        <div class="menu-column">
+            <div class="column-header">
+                <p class="eyebrow">Main</p>
+                <h2>Signature Plates</h2>
+            </div>
+            {% for item in mains %}
+                <article class="dish-card" data-item-card data-item-id="{{ item.id }}">
+                    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+                    <div class="dish-copy">
+                        <h3>{{ item.name }}</h3>
+                        <p>{{ item.description }}</p>
+                        <div class="dish-footer">
+                            <strong>Rs. {{ item.price }}</strong>
+                            <div class="dish-actions">
+                                <button type="button" class="add-btn" data-add-button>Add</button>
+                                <button type="button" class="remove-btn" data-remove-button aria-label="Remove {{ item.name }}">X</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <div id="selected-items-holder"></div>
+
+    <div class="lock-entry-wrap">
+        <a class="lock-entry" href="{% url 'dashboard-login' %}" aria-label="Open dashboard login">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-6 7.73V17a1 1 0 1 0 2 0v-1.27a2 2 0 1 0-2 0zM10 8V6a2 2 0 0 1 4 0v2z"></path>
+            </svg>
+        </a>
+    </div>
+
+    <button type="submit" class="complete-order-btn">
+        Complete Order
+        <span data-selected-count>0 items</span>
+    </button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'tasks/site.js' %}"></script>
+{% endblock %}

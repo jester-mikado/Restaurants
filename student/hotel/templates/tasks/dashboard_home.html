@@ -1,0 +1,44 @@
+{% extends "tasks/dashboard_base.html" %}
+
+{% block dashboard_content %}
+<section class="dashboard-panel">
+    <div class="section-copy narrow">
+        <p class="eyebrow">Overview</p>
+        <h1>Manager Overview</h1>
+        <p>Quick access to order activity and the current state of the live menu.</p>
+    </div>
+    <div class="dashboard-stats">
+        <article class="stat-card">
+            <strong>{{ total_orders }}</strong>
+            <span>Total orders received</span>
+        </article>
+        <article class="stat-card">
+            <strong>{{ pending_orders }}</strong>
+            <span>Pending completion</span>
+        </article>
+        <article class="stat-card">
+            <strong>{{ available_items }}</strong>
+            <span>Visible dishes on user menu</span>
+        </article>
+        <article class="stat-card">
+            <strong>Rs. {{ sales_total }}</strong>
+            <span>Total sales value</span>
+        </article>
+    </div>
+    <div class="dashboard-card">
+        <div class="dashboard-card-head">
+            <h2>Latest Orders</h2>
+            <a href="{% url 'dashboard-orders' %}">Open Orders</a>
+        </div>
+        {% for order in latest_orders %}
+            <div class="mini-order-row">
+                <span>Order #{{ order.id }}</span>
+                <span>{% if order.is_completed %}Completed{% else %}Pending{% endif %}</span>
+                <strong>Rs. {{ order.total }}</strong>
+            </div>
+        {% empty %}
+            <p class="hero-text">No orders yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

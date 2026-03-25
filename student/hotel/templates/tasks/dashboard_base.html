@@ -1,0 +1,31 @@
+{% extends "tasks/base.html" %}
+{% load static %}
+
+{% block body_class %}dashboard-body{% endblock %}
+
+{% block content %}
+<section class="dashboard-shell">
+    <aside class="dashboard-sidebar">
+        <div class="dashboard-brand">
+            <p class="eyebrow">Manager Panel</p>
+            <h1>Dashboard</h1>
+            <p>Monitor the latest orders and control which dishes appear for users.</p>
+        </div>
+        <nav class="dashboard-nav">
+            {% for link in dashboard_links %}
+                <a href="{% url link.url_name %}" class="{% if active_tab == link.url_name %}is-active{% endif %}">
+                    {{ link.label }}
+                </a>
+            {% endfor %}
+            <a href="{% url 'dashboard-logout' %}">Logout</a>
+        </nav>
+    </aside>
+    <div class="dashboard-content">
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'tasks/site.js' %}"></script>
+{% endblock %}

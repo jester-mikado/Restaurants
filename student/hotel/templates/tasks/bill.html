@@ -1,0 +1,88 @@
+{% extends "tasks/base.html" %}
+
+{% block body_class %}bill-body{% endblock %}
+
+{% block content %}
+<section class="bill-page">
+    <div class="section-copy narrow">
+        <p class="eyebrow">Bill Section</p>
+        <h1>Order Summary</h1>
+        <p>The bill starts at zero and updates after you click Complete Order from the food section.</p>
+    </div>
+
+    {% if order %}
+        <div class="bill-layout">
+            <div class="bill-panel">
+                <div class="bill-head">
+                    <span>Order #{{ order.id }}</span>
+                    <strong>{{ order.created_at|date:"d M Y, h:i A" }}</strong>
+                </div>
+                {% for order_item in order.items.all %}
+                    <div class="bill-row">
+                        <div>
+                            <h3>{{ order_item.menu_item.name }}</h3>
+                            <p>{{ order_item.menu_item.get_category_display }}</p>
+                        </div>
+                        <strong>Rs. {{ order_item.price_at_order }}</strong>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <aside class="bill-total-card">
+                <div class="total-row">
+                    <span>Food Total</span>
+                    <strong>Rs. {{ order.total }}</strong>
+                </div>
+                <div class="total-row">
+                    <span>Service Charge</span>
+                    <strong>Rs. {{ service_charge|floatformat:2 }}</strong>
+                </div>
+                <div class="total-row">
+                    <span>Tax</span>
+                    <strong>Rs. {{ tax|floatformat:2 }}</strong>
+                </div>
+                <div class="total-row grand">
+                    <span>Grand Total</span>
+                    <strong>Rs. {{ order.total|add:service_charge|add:tax|floatformat:2 }}</strong>
+                </div>
+            </aside>
+        </div>
+    {% else %}
+        <div class="bill-layout">
+            <div class="bill-panel">
+                <div class="bill-head">
+                    <span>Order #000</span>
+                    <strong>Waiting for completion</strong>
+                </div>
+                <div class="bill-row">
+                    <div>
+                        <h3>No items added</h3>
+                        <p>Complete the order from the food section to generate the live bill.</p>
+                    </div>
+                    <strong>Rs. 0.00</strong>
+                </div>
+            </div>
+
+            <aside class="bill-total-card">
+                <div class="total-row">
+                    <span>Food Total</span>
+                    <strong>Rs. 0.00</strong>
+                </div>
+                <div class="total-row">
+                    <span>Service Charge</span>
+                    <strong>Rs. 0.00</strong>
+                </div>
+                <div class="total-row">
+                    <span>Tax</span>
+                    <strong>Rs. 0.00</strong>
+                </div>
+                <div class="total-row grand">
+                    <span>Grand Total</span>
+                    <strong>Rs. 0.00</strong>
+                </div>
+                <a class="primary-btn" href="{% url 'home' %}#food-menu-section">Go To Food</a>
+            </aside>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
